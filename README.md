@@ -1,51 +1,53 @@
 # 🥗 Macro Calculator
 
-A Java console application that calculates daily macronutrient targets (proteins, fats, carbohydrates) based on the user's physical data and personal goal.
+Applicazione console Java che calcola i macronutrienti giornalieri (proteine, grassi, carboidrati) in base ai dati fisici dell'utente e al suo obiettivo.
 
 ---
 
-## 📋 Features
+## 📋 Funzionalità
 
-- Supports three goals: **weight loss**, **weight maintenance**, **weight gain**
-- Supports five activity levels: sedentary, lightly active, moderately active, very active, extra active
-- Supports both **male and female** profiles
-- Calculates **BMR** using the Mifflin-St Jeor formula
-- Calculates **TDEE** by applying the activity multiplier to the BMR
-- Adjusts total calories based on goal (+300 kcal for gain, -400 kcal for loss)
-- Distributes macros based on goal-specific percentages
+- Supporta tre obiettivi: **perdita di peso**, **mantenimento del peso**, **aumento di peso**
+- Supporta cinque livelli di attività fisica: sedentario, leggermente attivo, moderatamente attivo, molto attivo, extra attivo
+- Supporta profili **maschili e femminili**
+- Calcola il **BMR** tramite la formula di Mifflin-St Jeor
+- Calcola il **TDEE** applicando il moltiplicatore di attività al BMR
+- Adatta le calorie totali in base all'obiettivo (+300 kcal per aumento, -400 kcal per perdita)
+- Distribuisce i macro in base a percentuali specifiche per obiettivo
 
 ---
 
-## 🧮 Formulas used
+## 🧮 Formule utilizzate
 
 **BMR — Mifflin-St Jeor**
 ```
-Male:   BMR = 88.362 + (13.397 × weight kg) + (4.799 × height cm) - (5.677 × age)
-Female: BMR = 447.593 + (9.247 × weight kg) + (3.098 × height cm) - (4.330 × age)
+Maschio:  BMR = 88.362 + (13.397 × peso kg) + (4.799 × altezza cm) - (5.677 × età)
+Femmina:  BMR = 447.593 + (9.247 × peso kg) + (3.098 × altezza cm) - (4.330 × età)
 ```
 
 **TDEE**
 ```
-TDEE = BMR × activity multiplier
+TDEE = BMR × moltiplicatore di attività
 ```
-| Level | Multiplier |
-|---|---|
-| Sedentary | 1.2 |
-| Lightly active | 1.375 |
-| Moderately active | 1.55 |
-| Very active | 1.725 |
-| Extra active | 1.9 |
 
-**Macro split**
-| Goal | Proteins | Fats | Carbohydrates |
+| Livello | Moltiplicatore |
+|---|---|
+| Sedentario | 1.2 |
+| Leggermente attivo | 1.375 |
+| Moderatamente attivo | 1.55 |
+| Molto attivo | 1.725 |
+| Extra attivo | 1.9 |
+
+**Distribuzione dei macro**
+
+| Obiettivo | Proteine | Grassi | Carboidrati |
 |---|---|---|---|
-| Weight loss | 2g/kg body weight | 20% of kcal | remaining kcal |
-| Maintenance | 2g/kg body weight | 30% of kcal | remaining kcal |
-| Weight gain | 2g/kg body weight | 25% of kcal | remaining kcal |
+| Perdita di peso | 2g/kg di peso corporeo | 20% delle kcal | kcal rimanenti |
+| Mantenimento | 2g/kg di peso corporeo | 30% delle kcal | kcal rimanenti |
+| Aumento di peso | 2g/kg di peso corporeo | 25% delle kcal | kcal rimanenti |
 
 ---
 
-## 🗂️ Project structure
+## 🗂️ Struttura del progetto
 
 ```
 src/
@@ -69,25 +71,25 @@ src/
 
 ---
 
-## ▶️ How to run
+## ▶️ Come eseguire
 
-**Requirements:** Java 21 or higher (uses unnamed main method preview feature)
+**Requisiti:** Java 21 o superiore (usa la feature unnamed main method in preview)
 
 ```bash
-# Clone the repository
+# Clona il repository
 git clone https://github.com/AndreaMoschella3/NutriceEngine.git
-cd macro-calculator
+cd NutriceEngine
 
-# Compile
+# Compila
 javac --enable-preview --release 21 -d out src/**/*.java
 
-# Run
+# Esegui
 java --enable-preview -cp out Main
 ```
 
 ---
 
-## 💬 Example output
+## 💬 Esempio di output
 
 ```
 === SCEGLI L'OBIETTIVO ===
@@ -102,7 +104,7 @@ java --enable-preview -cp out Main
 > 3
 
 Inserisci peso (kg): 64
-Inserisci altezza (cm): 1.67
+Inserisci altezza (cm): 167
 Inserisci età: 18
 Inserisci sesso (M/F): M
 
@@ -115,7 +117,7 @@ Per un totale di 2849 kcal al giorno.
 
 ---
 
-## 🛠️ Built with
+## 🛠️ Tecnologie
 
 - Java 21
-- No external dependencies
+- Nessuna dipendenza esterna
