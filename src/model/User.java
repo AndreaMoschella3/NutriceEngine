@@ -16,15 +16,6 @@ public class User
     public User() {
     }
 
-    // Metodo costruttore con parametri
-    public User(String gender, double height, double weight, int age)
-    {
-        this.gender = gender;
-        this.height = height;
-        this.weight = weight;
-        this.age = age;
-    }
-
     // Metodo per leggere e validare il genere dell'utente
     private void readGenre()
     {
